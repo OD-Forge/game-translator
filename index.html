@@ -969,6 +969,7 @@ html.sp-on,html.sp-on body{overflow:hidden}
   #splash .w1 i b{transform:none}#splash.s2 .w1{opacity:0}
   #splash.s3 .pcard{opacity:1}#splash .w2 i b{transform:none}#splash .w2{opacity:0}#splash.s3 .w2{opacity:1}
   #splash.iris{-webkit-mask:none;mask:none;transition:opacity .5s!important}#splash.iris.open{opacity:0}
+}
 
 #splash .word{font-family:var(--font-d)}#splash .meta{font-family:var(--font-m)}
 </style>
@@ -1022,10 +1023,9 @@ html.sp-on,html.sp-on body{overflow:hidden}
   function tick(now){
     if(ended)return;
     var t=now-t0,dt=Math.min(64,now-last);last=now;
-    if(fin===null){var target=ease(Math.min(1,t/MIN))*.9;shown+=(target-shown)*(1-Math.exp(-dt/120));if(loaded&&t>=MIN){fin=now;from=shown}}
-    else{shown=from+(1-from)*ease(Math.min(1,(now-fin)/500))}
+    shown=Math.min(1,t/MIN);if(shown>=1&&!loaded){shown=1}
     paint();
-    if(shown<.999)requestAnimationFrame(tick);else{shown=1;paint();setTimeout(finish,240)}
+    if(shown<1||!loaded)requestAnimationFrame(tick);else{shown=1;paint();setTimeout(finish,240)}
   }
   requestAnimationFrame(tick);
   function finish(){
@@ -2647,7 +2647,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 function s(){document.documentElement.classList.toggle('ls-open',r.classList.contains('open'))}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['class']});s();})();</script><script>(function(){var pt=document.querySelector('.pt');
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
 if(!/\.html(\?|#|$)/.test(h)||/^https?:/.test(h)||a.target==='_blank'||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;
-e.preventDefault();var l=window.siteLang||'en';if(h.indexOf('?')<0&&l!=='en')h+='?lang='+l;pt.classList.add('on');setTimeout(function(){location.href=h},420)});
+e.preventDefault();try{sessionStorage.setItem('gt-pt','1')}catch(x){}var l=window.siteLang||'en';if(h.indexOf('?')<0&&l!=='en')h+='?lang='+l;pt.classList.add('on');setTimeout(function(){location.href=h},420)});
 addEventListener('pageshow',function(){pt.classList.remove('on')});})();</script>
 </body>
 </html>
